@@ -17,6 +17,19 @@ a.btn:hover{transform:translateY(-2px);border-color:#c9a24a}
 .ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700;flex:none}
 .fb{background:#1877f2}.ig{background:linear-gradient(45deg,#f9a03f,#dd2a7b,#8134af)}.tt{background:#111}.web{background:#fff;border:1px solid #e4dccb;overflow:hidden}.ic img{width:30px;height:30px;object-fit:contain}
 .arrow{margin-right:auto;color:#c9a24a;font-size:22px}
+.phone{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:100%;margin:6px auto 0;padding:10px 12px;background:#fff;border:1px solid #e4dccb;border-radius:14px;box-shadow:0 2px 8px rgba(31,42,58,.08)}
+.phone .telic{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#faf7f0;color:#8a6a2f;flex:none}
+.phone .num{font-size:19px;font-weight:600;letter-spacing:.6px;color:#1f2a3a;text-decoration:none;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;-webkit-user-select:all;user-select:all;padding:2px}
+.copy{display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid #e4dccb;border-radius:10px;background:#faf7f0;color:#8a6a2f;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,color .15s}
+.copy:hover,.copy:focus-visible{border-color:#c9a24a;background:#fff;outline:none}
+.copy:active{transform:scale(.96)}
+.copy svg{width:18px;height:18px;display:block}
+.copy .i-check{display:none}
+.copy.ok{background:#eef4ea;border-color:#8aa86b;color:#4f7a34}
+.copy.ok .i-copy{display:none}
+.copy.ok .i-check{display:block}
+.hint{display:none;margin-top:8px;font-size:13px;color:#8a8f98}
+.hint.show{display:block}
 footer{margin-top:28px;font-size:14px;color:#8a8f98}
 </style>
 </head>
@@ -29,6 +42,60 @@ footer{margin-top:28px;font-size:14px;color:#8a8f98}
 <a class="btn" href="https://www.facebook.com/tayystorage"><span class="ic fb"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="#fff" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></span>فيسبوك<span class="arrow">&#8592;</span></a>
 <a class="btn" href="https://www.instagram.com/tayystorage/"><span class="ic ig"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg></span>انستجرام<span class="arrow">&#8592;</span></a>
 <a class="btn" href="https://www.tiktok.com/@tayystorage"><span class="ic tt"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="#fff" d="M16.6 3h-3v11.6a2.4 2.4 0 1 1-2.4-2.4c.3 0 .5 0 .8.1V9.2a5.4 5.4 0 1 0 4.6 5.4V9a6.4 6.4 0 0 0 3.7 1.2V7.2A3.7 3.7 0 0 1 16.6 3z"/></svg></span>تيكتوك<span class="arrow">&#8592;</span></a>
+<div class="phone">
+<span class="telic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.6 4-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4 1.6v3a2.1 2.1 0 0 1-2.3 2.1A16.6 16.6 0 0 1 4.5 5.8 2.1 2.1 0 0 1 6.6 3.5z"/></svg></span>
+<a class="num" id="tay-phone" href="tel:+201044722228" dir="ltr" aria-label="رقم تليفون طَيّ 01044722228">01044722228</a>
+<button class="copy" id="tay-copy" type="button" aria-label="نسخ الرقم" title="نسخ الرقم">
+<svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M6.5 15H5.4A1.9 1.9 0 0 1 3.5 13.1V5.4A1.9 1.9 0 0 1 5.4 3.5h7.7A1.9 1.9 0 0 1 15 5.4V6.5"/></svg>
+<svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>
+</button>
+</div>
+<p class="hint" id="tay-hint" aria-live="polite">اضغط على الرقم وانسخه</p>
+<script>
+(function(){
+  var btn=document.getElementById('tay-copy');
+  var num=document.getElementById('tay-phone');
+  var hint=document.getElementById('tay-hint');
+  if(!btn||!num)return;
+  var digits='01044722228';
+  var t;
+  function ok(){
+    btn.classList.add('ok');
+    btn.setAttribute('aria-label','تم نسخ الرقم');
+    hint.classList.remove('show');
+    clearTimeout(t);
+    t=setTimeout(function(){btn.classList.remove('ok');btn.setAttribute('aria-label','نسخ الرقم');},1600);
+  }
+  function legacyCopy(){
+    var ta=document.createElement('textarea');
+    ta.value=digits;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='0';ta.style.left='-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ta.setSelectionRange(0,digits.length);}catch(e){}
+    var done=false;
+    try{done=document.execCommand('copy');}catch(e){done=false;}
+    document.body.removeChild(ta);
+    return done;
+  }
+  function selectNumber(){
+    try{
+      var r=document.createRange();r.selectNodeContents(num);
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+    }catch(e){}
+    hint.classList.add('show');
+  }
+  btn.addEventListener('click',function(e){
+    e.preventDefault();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(digits).then(ok,function(){
+        if(legacyCopy()){ok();}else{selectNumber();}
+      });
+    }else if(legacyCopy()){ok();}else{selectNumber();}
+  });
+})();
+</script>
 <footer>tayystorage</footer>
 </main>
 </body>
